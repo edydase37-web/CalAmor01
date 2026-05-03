@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>💘 Calculadora do Amor</title>
+
+    <style>
+        :root {
+            --rosa: #ff6b9d;
+            --rosa-claro: #ffb3d0;
+            --roxo: #c44dff;
+            --azul: #4d7cff;
+            --azul-escuro: #1a3a6b;
+            --verde: #2dd4a8;
+            --dourado: #ffd700;
+            --vidro: rgba(255, 255, 255, 0.15);
+            --vidro-forte: rgba(255, 255, 255, 0.25);
+            --sombra: 0 8px 32px rgba(0, 0, 0, 0.18);
+            --sombra-leve: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --borda-vidro: 1px solid rgba(255, 255, 255, 0.3);
+            --raio: 24px;
+            --raio-peq: 16px;
+            --fundo-cor: #1a0533;
+            --fundo-cor2: #2d1b4e;
+            --fundo-cor3: #4a1942;
+            --fundo-cor4: #1a3a6b;
+            --fundo-cor5: #0d2137;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(160deg, var(--fundo-cor) 0%, var(--fundo-cor2) 15%, var(--fundo-cor3) 35%, var(--fundo-cor4) 65%, var(--fundo-cor5) 100%);
+            background-size: 400% 400%;
+            animation: gradienteFundo 20s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            padding: 16px;
+            transition: background 2s ease;
+        }
+
+        @keyframes gradienteFundo {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        body.fundo-frio {
+            --fundo-cor: #0d1b2a;
+            --fundo-cor2: #1b2838;
+            --fundo-cor3: #1a2a4a;
+            --fundo-cor4: #0d2137;
+            --fundo-cor5: #0a1628;
+        }
+        body.fundo-medio {
+            --fundo-cor: #1a0533;
+            --fundo-cor2: #2d1b4e;
+            --fundo-cor3: #4a1942;
+            --fundo-cor4: #1a3a6b;
+            --fundo-cor5: #0d2137;
+        }
+        body.fundo-quente {
+            --fundo-cor: #1a0510;
+            --fundo-cor2: #3d0a1a;
+            --fundo-cor3: #5a1525;
+            --fundo-cor4: #3d1a0a;
+            --fundo-cor5: #1a0805;
+        }
+        body.fundo-extremo {
+            --fundo-cor: #1a0000;
+            --fundo-cor2: #3d0000;
+            --fundo-cor3: #5a0000;
+            --fundo-cor4: #3d1a00;
+            --fundo-cor5: #1a0500;
+            animation: gradienteFogo 4s ease infinite;
+        }
+        @keyframes gradienteFogo {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 50% 0%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            75% {
+                background-position: 50% 100%;
+            }
+        }
+        body.vibrando {
+            animation: vibrarFundo 0.15s ease-in-out infinite, gradienteFogo 4s ease infinite;
+        }
+        @keyframes vibrarFundo {
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(2px, -1px);
+            }
+            50% {
+                transform: translate(-1px, 2px);
+            }
+            75% {
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #1a0533 0%, #2d1b4e 40%, #4a1942 70%, #1a3a6b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            flex-direction: column;
+            gap: 16px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+        .splash-screen.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-icone {
+            font-size: 72px;
+            animation: pulsarSplash 0.8s ease-in-out infinite;
+            filter: drop-shadow(0 4px 30px rgba(255, 107, 157, 0.8));
+        }
+        @keyframes pulsarSplash {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+        }
+        .splash-titulo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffb3d0, #ffffff, #ffb3d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        .splash-loader {
+            width: 60px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .splash-loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #c44dff);
+            border-radius: 10px;
+            animation: carregarBarra 2s ease forwards;
+        }
+        @keyframes carregarBarra {
+            to {
+                width: 100%;
+            }
+        }
+
+        .particulas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particula {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: flutuarParticula linear infinite;
+            opacity: 0;
+        }
+        @keyframes flutuarParticula {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(40px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .particula-fogo {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            font-size: 20px;
+            animation: subirFogo ease-out forwards;
+        }
+        @keyframes subirFogo {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-350px) translateX(var(--dx)) scale(1.8) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        .chuva-coracao {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4;
+            font-size: 28px;
+            animation: cairCoracao linear forwards;
+        }
+        @keyframes cairCoracao {
+            0% {
+                transform: translateY(-100px) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .coracoes-flutuantes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .coracao-flutuante {
+            position: absolute;
+            font-size: 24px;
+            animation: flutuarCoracao ease-in-out infinite;
+            filter: drop-shadow(0 4px 12px rgba(255, 107, 157, 0.5));
+            will-change: transform;
+        }
+        @keyframes flutuarCoracao {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-30px) rotate(8deg) scale(1.15);
+            }
+            50% {
+                transform: translateY(-15px) rotate(-5deg) scale(1.05);
+            }
+            75% {
+                transform: translateY(-40px) rotate(3deg) scale(1.1);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .topo {
+            text-align: center;
+            padding: 8px 0;
+        }
+        .topo .icone-titulo {
+            font-size: 48px;
+            display: block;
+            animation: pulsarTitulo 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 20px rgba(255, 107, 157, 0.6));
+        }
+        @keyframes pulsarTitulo {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.12);
+            }
+        }
+        .topo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffb3d0, #ffffff, #ffb3d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 4px 0;
+            text-shadow: none;
+        }
+        .topo .subtitulo {
+            font-size: 14px;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .card {
+            background: var(--vidro);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: var(--borda-vidro);
+            border-radius: var(--raio);
+            padding: 24px 20px;
+            box-shadow: var(--sombra), inset 0 0 30px rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .inputs-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .grupo-input {
+            flex: 1;
+            position: relative;
+        }
+        .grupo-input .icone-input {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        .grupo-input input {
+            width: 100%;
+            padding: 14px 14px 14px 40px;
+            border: var(--borda-vidro);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        .grupo-input input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+        }
+        .grupo-input input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3), 0 0 40px rgba(68, 77, 255, 0.15);
+            transform: translateY(-1px);
+        }
+        .coracao-input {
+            font-size: 32px;
+            animation: pulsarCoracao 1.2s ease-in-out infinite;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 12px rgba(255, 107, 157, 0.8));
+        }
+        @keyframes pulsarCoracao {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.25);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.2);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        .container-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0;
+        }
+        .circle-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+        .circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: conic-gradient(#ff6b9d 0deg, #c44dff 0deg, rgba(255, 255, 255, 0.1) 0deg);
+            transition: background 0.1s linear;
+            box-shadow: 0 0 40px rgba(196, 77, 255, 0.3), 0 0 80px rgba(255, 107, 157, 0.2);
+            will-change: background;
+        }
+        .circle::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            background: rgba(20, 10, 40, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        .circle-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+        .percent {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #ffd1e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        .percent-simbolo {
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 0.8;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .glow-effect {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .glow-effect.ativo {
+            opacity: 1;
+            animation: pulsarGlow 1.5s ease-in-out infinite;
+        }
+        .glow-effect.extremo {
+            background: radial-gradient(circle, rgba(255, 200, 50, 0.7) 0%, rgba(255, 80, 30, 0.5) 40%, transparent 75%);
+            animation: pulsarGlowExtremo 0.8s ease-in-out infinite;
+        }
+        @keyframes pulsarGlow {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+        @keyframes pulsarGlowExtremo {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        .btn-calcular {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--raio-peq);
+            background: linear-gradient(135deg, #ff6b9d, #c44dff, #4d7cff);
+            background-size: 200% 200%;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(196, 77, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            animation: animarGradiente 4s ease infinite;
+        }
+        .btn-calcular::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            border-radius: var(--raio-peq);
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+        .btn-calcular:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 15px rgba(196, 77, 255, 0.5);
+            background-size: 100% 100%;
+        }
+        .btn-calcular:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            filter: grayscale(30%);
+        }
+        @keyframes animarGradiente {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .mensagem {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            min-height: 28px;
+            transition: all 0.5s ease;
+            padding: 4px 0;
+            letter-spacing: 0.5px;
+        }
+        .mensagem.show {
+            animation: aparecerMensagem 0.6s ease forwards;
+        }
+        .mensagem.ciumes {
+            color: #ffb347;
+            font-style: italic;
+        }
+        @keyframes aparecerMensagem {
+            0% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .secao-info {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--raio-peq);
+            padding: 16px;
+        }
+        .secao-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .melhor-casal {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd700;
+            padding: 6px 0;
+        }
+
+        .btn-historico {
+            width: 100%;
+            padding: 14px;
+            border: var(--borda-vidro);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: var(--sombra-leve);
+        }
+        .btn-historico:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0.96);
+        }
+
+        .btn-gaia {
+            width: 100%;
+            padding: 14px;
+            border: var(--borda-vidro);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 140, 60, 0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #ffb347;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: var(--sombra-leve);
+            display: none;
+        }
+        .btn-gaia.visivel {
+            display: block;
+            animation: aparecerMensagem 0.5s ease forwards;
+        }
+        .btn-gaia:active {
+            background: rgba(255, 140, 60, 0.3);
+            transform: scale(0.96);
+        }
+
+        .botoes-extras {
+            display: flex;
+            gap: 10px;
+            flex-wrap: nowrap;
+            justify-content: center;
+        }
+        .btn-icone-wrapper {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 44px;
+            max-width: 88px;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-icone {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-width: 64px;
+            border: var(--borda-vidro);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: var(--sombra-leve);
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-icone svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+        .btn-icone:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(196, 77, 255, 0.3);
+        }
+        .btn-icone.destaque {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: rgba(255, 107, 157, 0.5);
+        }
+        .btn-icone.destaque:active {
+            background: rgba(255, 107, 157, 0.35);
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.5px;
+        }
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: rgba(0, 0, 0, 0.85) transparent transparent transparent;
+        }
+        .btn-icone-wrapper:active .tooltip,
+        .btn-icone-wrapper .tooltip.show-touch {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+            pointer-events: none;
+        }
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+        .modal-conteudo {
+            background: rgba(30, 15, 60, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: var(--borda-vidro);
+            border-radius: var(--raio);
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .modal-overlay.ativo .modal-conteudo {
+            transform: translateY(0);
+        }
+        .modal-conteudo.pequeno {
+            max-width: 340px;
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+        .modal-fechar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: var(--borda-vidro);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .modal-fechar:active {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(0.9);
+        }
+        .modal-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .modal-lista li {
+            font-size: 14px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            border-left: 3px solid var(--rosa);
+            font-weight: 500;
+        }
+        .modal-frase {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px 0;
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+        }
+        .modal-subtitulo {
+            font-size: 13px;
+            opacity: 0.7;
+            text-align: center;
+        }
+
+        .btn-limpar-modal {
+            width: 100%;
+            padding: 12px;
+            border: var(--borda-vidro);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 80, 80, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #ff6b6b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: var(--sombra-leve);
+        }
+        .btn-limpar-modal:active {
+            background: rgba(255, 80, 80, 0.3);
+            transform: scale(0.96);
+        }
+
+        .alerta-fofoca {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid rgba(255, 200, 50, 0.5);
+            border-radius: var(--raio-peq);
+            background: rgba(255, 200, 50, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #ffd700;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 200, 50, 0.4);
+            animation: pulsarGlowFofoca 1.2s ease-in-out infinite, tremerFofoca 0.4s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 200, 50, 0.5);
+        }
+        @keyframes pulsarGlowFofoca {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 200, 50, 0.4);
+                background: rgba(255, 200, 50, 0.1);
+            }
+            25% {
+                box-shadow: 0 0 35px rgba(255, 200, 50, 0.7);
+                background: rgba(255, 200, 50, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 200, 50, 0.95), 0 0 60px rgba(255, 150, 0, 0.5);
+                background: rgba(255, 200, 50, 0.22);
+            }
+            75% {
+                box-shadow: 0 0 35px rgba(255, 200, 50, 0.7);
+                background: rgba(255, 200, 50, 0.15);
+            }
+        }
+        @keyframes tremerFofoca {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-1px);
+            }
+            75% {
+                transform: translateX(1px);
+            }
+        }
+        .alerta-fofoca:active {
+            background: rgba(255, 200, 50, 0.3);
+            transform: scale(0.96);
+        }
+
+        .btn-hamburger {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 20px) + 16px);
+            right: 16px;
+            z-index: 100;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--vidro-forte);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: var(--borda-vidro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: var(--sombra);
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .btn-hamburger:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 20px rgba(196, 77, 255, 0.4);
+        }
+        .hamburger-line {
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .hamburger-painel {
+            max-width: 380px;
+            text-align: center;
+            gap: 14px;
+        }
+        .hamburger-painel .modal-frase {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        .hamburger-painel .destaque-nome {
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffb347, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 17px;
+        }
+
+        .rodape {
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.6;
+            letter-spacing: 1px;
+            padding: 4px 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 300;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            15% {
+                transform: translateX(-8px);
+            }
+            30% {
+                transform: translateX(8px);
+            }
+            45% {
+                transform: translateX(-6px);
+            }
+            60% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-3px);
+            }
+            90% {
+                transform: translateX(3px);
+            }
+        }
+        .shake {
+            animation: shake 0.7s ease-in-out;
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                gap: 12px;
+            }
+            .card {
+                padding: 18px 14px;
+                gap: 14px;
+            }
+            .circle-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+            .percent {
+                font-size: 38px;
+            }
+            .topo h1 {
+                font-size: 24px;
+            }
+            .btn-calcular {
+                padding: 14px;
+                font-size: 16px;
+            }
+            .grupo-input input {
+                padding: 12px 12px 12px 36px;
+                font-size: 14px;
+            }
+            .botoes-extras {
+                gap: 6px;
+            }
+            .btn-icone-wrapper {
+                min-width: 40px;
+                max-width: 70px;
+            }
+            .btn-icone {
+                max-width: 52px;
+                padding: 8px;
+            }
+            .btn-icone svg {
+                width: 18px;
+                height: 18px;
+            }
+            .modal-conteudo {
+                padding: 18px 14px;
+            }
+            .btn-hamburger {
+                width: 42px;
+                height: 42px;
+                top: calc(env(safe-area-inset-top, 20px) + 10px);
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="splash-screen" id="splashScreen">
+        <span class="splash-icone">💘</span>
+        <span class="splash-titulo">Calculadora do Amor</span>
+        <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    </div>
+
+    <div class="particulas" id="particulas"></div>
+    <div class="coracoes-flutuantes" id="coracoesFlutuantes"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="modalHistorico">
+        <div class="modal-conteudo" id="modalHistoricoConteudo">
+            <div class="modal-header">
+                <h3>📜 Últimos 10 Casais</h3>
+                <button class="modal-fechar" onclick="fecharModal('modalHistorico')">✕</button>
+            </div>
+            <ul class="modal-lista" id="modalListaHistorico"></ul>
+            <button class="btn-limpar-modal" onclick="limparHistoricoPeloModal()">
+                🗑️ Limpar Histórico
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalGaia">
+        <div class="modal-conteudo pequeno" id="modalGaiaConteudo">
+            <div class="modal-header">
+                <h3>🐂 Quem meteria gaia primeiro?</h3>
+                <button class="modal-fechar" onclick="fecharModal('modalGaia')">✕</button>
+            </div>
+            <div class="modal-frase" id="modalGaiaFrase"></div>
+            <div class="modal-subtitulo">Clique fora ou no X para fechar</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalFofoca">
+        <div class="modal-conteudo pequeno" id="modalFofocaConteudo">
+            <div class="modal-header">
+                <h3>👀 Fofoca Secreta</h3>
+                <button class="modal-fechar" onclick="fecharModal('modalFofoca')">✕</button>
+            </div>
+            <div class="modal-frase" id="modalFofocaFrase"></div>
+            <div class="modal-subtitulo">🤫 Fica entre nós...</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalHamburger">
+        <div class="modal-conteudo hamburger-painel" id="modalHamburgerConteudo">
+            <div class="modal-header">
+                <h3>🚧 NOVIDADES CHEGANDO...</h3>
+                <button class="modal-fechar" onclick="fecharModal('modalHamburger')">✕</button>
+            </div>
+            <div class="modal-frase">
+                👀 Ei... você encontrou uma área secreta do app.
+
+                Em breve, essa seção vai liberar funcionalidades exclusivas que vão deixar a experiência MUITO mais insana 🔥
+
+                💡 Estamos preparando:
+                • Novos modos secretos
+                • Interações mais avançadas
+                • Surpresas que ninguém espera
+
+                Então fica ligado...
+
+                📲 Não perca a próxima versão!
+                Acompanhe e continue usando o app — as melhores funções ainda estão por vir.
+
+                💖 Apoie o projeto: Baixe e compartilhe o aplicativo de
+                <span class="destaque-nome">Edenilson Marques da Silva (Edy Marques)</span>
+
+                🚀 O futuro desse app vai surpreender você.
+            </div>
+            <div class="modal-subtitulo">✨ Compartilhe e fique de olho nas atualizações</div>
+        </div>
+    </div>
+
+    <button class="btn-hamburger" id="btnHamburger" aria-label="Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </button>
+
+    <div class="container" id="containerPrincipal">
+
+        <div class="topo">
+            <span class="icone-titulo">💘</span>
+            <h1>Calculadora do Amor</h1>
+            <p class="subtitulo">✨ Descubra a química do casal ✨</p>
+        </div>
+
+        <div class="card" id="cardPrincipal">
+
+            <div class="inputs-container">
+                <div class="grupo-input">
+                    <span class="icone-input">👦</span>
+                    <input type="text" id="nome1" placeholder="Nome do rapaz" maxlength="30" autocomplete="off">
+                </div>
+                <div class="coracao-input">💕</div>
+                <div class="grupo-input">
+                    <span class="icone-input">👧</span>
+                    <input type="text" id="nome2" placeholder="Nome da garota" maxlength="30" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="container-circle">
+                <div class="circle-wrapper">
+                    <div class="circle" id="circle">
+                        <div class="circle-inner">
+                            <span class="percent" id="percent">0</span>
+                            <span class="percent-simbolo">%</span>
+                        </div>
+                    </div>
+                    <div class="glow-effect" id="glowEffect"></div>
+                </div>
+            </div>
+
+            <button class="btn-calcular" id="btnCalcular" onclick="calcularAmor()">
+                💖 Calcular Amor 💖
+            </button>
+
+            <div class="mensagem" id="mensagem"></div>
+
+            <div id="alertaFofocaContainer"></div>
+
+            <div class="secao-info">
+                <h3>🏆 Melhor Casal do Dia</h3>
+                <div class="melhor-casal" id="melhorCasal">Nenhum ainda</div>
+            </div>
+
+            <button class="btn-historico" onclick="abrirModalHistorico()">
+                📜 Últimos 10 Casais Calculados
+            </button>
+
+            <button class="btn-gaia" id="btnGaia" onclick="abrirModalGaia()">
+                🐂 Quem meteria gaia primeiro?
+            </button>
+
+            <div class="botoes-extras">
+
+                <div class="btn-icone-wrapper">
+                    <button class="btn-icone" onclick="salvarPrint()" aria-label="Salvar Print" id="btnPrint">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    </button>
+                    <span class="tooltip">Print</span>
+                </div>
+
+                <div class="btn-icone-wrapper">
+                    <button class="btn-icone" onclick="recalcular()" aria-label="Recalcular" id="btnRecalcular">
+                        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    </button>
+                    <span class="tooltip">Recalcular</span>
+                </div>
+
+                <div class="btn-icone-wrapper">
+                    <button class="btn-icone destaque" onclick="compartilhar()" aria-label="Compartilhar" id="btnCompartilhar">
+                        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    </button>
+                    <span class="tooltip">Compartilhar</span>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="rodape">💕 Feito com amor para diversão 💕</p>
+    </div>
+
+    <script>
+        let historico = JSON.parse(localStorage.getItem('historicoAmor')) || [];
+        let ultimoResultado = null;
+        let animacaoAtiva = false;
+        let nomesTestados = JSON.parse(localStorage.getItem('nomesTestados')) || {};
+        let todosNomesUsados = JSON.parse(localStorage.getItem('todosNomesUsados')) || [];
+        let ultimaFofoca = localStorage.getItem('ultimaFofoca') || '';
+        let splashFechado = false;
+
+        const elementos = {
+            nome1: document.getElementById('nome1'),
+            nome2: document.getElementById('nome2'),
+            circle: document.getElementById('circle'),
+            percent: document.getElementById('percent'),
+            mensagem: document.getElementById('mensagem'),
+            melhorCasal: document.getElementById('melhorCasal'),
+            btnCalcular: document.getElementById('btnCalcular'),
+            glowEffect: document.getElementById('glowEffect'),
+            toast: document.getElementById('toast'),
+            containerPrincipal: document.getElementById('containerPrincipal'),
+            splashScreen: document.getElementById('splashScreen'),
+            cardPrincipal: document.getElementById('cardPrincipal'),
+            btnGaia: document.getElementById('btnGaia'),
+            alertaFofocaContainer: document.getElementById('alertaFofocaContainer'),
+            modalHistorico: document.getElementById('modalHistorico'),
+            modalGaia: document.getElementById('modalGaia'),
+            modalFofoca: document.getElementById('modalFofoca'),
+            modalHamburger: document.getElementById('modalHamburger'),
+            modalListaHistorico: document.getElementById('modalListaHistorico'),
+            modalGaiaFrase: document.getElementById('modalGaiaFrase'),
+            modalFofocaFrase: document.getElementById('modalFofocaFrase'),
+            btnHamburger: document.getElementById('btnHamburger'),
+        };
+
+        function fecharSplash() {
+            if (splashFechado) return;
+            splashFechado = true;
+            elementos.splashScreen.classList.add('oculto');
+            setTimeout(() => { elementos.nome1.focus({ preventScroll: true }); }, 400);
+        }
+        setTimeout(fecharSplash, 2200);
+        elementos.splashScreen.addEventListener('click', fecharSplash);
+
+        function configurarTooltipsTouch() {
+            document.querySelectorAll('.btn-icone-wrapper').forEach(wrapper => {
+                const tooltip = wrapper.querySelector('.tooltip');
+                let timerLongPress;
+                wrapper.addEventListener('touchstart', () => {
+                    timerLongPress = setTimeout(() => {
+                        document.querySelectorAll('.tooltip.show-touch').forEach(t => t.classList.remove('show-touch'));
+                        tooltip.classList.add('show-touch');
+                    }, 500);
+                }, { passive: true });
+                wrapper.addEventListener('touchend', () => clearTimeout(timerLongPress));
+                wrapper.addEventListener('touchmove', () => clearTimeout(timerLongPress));
+            });
+            document.addEventListener('touchstart', (e) => {
+                if (!e.target.closest('.btn-icone-wrapper')) {
+                    document.querySelectorAll('.tooltip.show-touch').forEach(t => t.classList.remove('show-touch'));
+                }
+            }, { passive: true });
+        }
+
+        function criarParticulas() {
+            const container = document.getElementById('particulas');
+            const cores = ['rgba(255,107,157,', 'rgba(196,77,255,', 'rgba(77,124,255,', 'rgba(255,255,255,'];
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particula');
+                const cor = cores[Math.floor(Math.random() * cores.length)];
+                const tam = Math.random() * 5 + 2;
+                const dur = Math.random() * 10 + 8;
+                const del = Math.random() * 8;
+                const posX = Math.random() * 100;
+                p.style.cssText = `width:${tam}px;height:${tam}px;left:${posX}%;background:radial-gradient(circle,${cor}0.8) 0%,transparent 70%);animation-duration:${dur}s;animation-delay:${del}s;bottom:-20px;`;
+                container.appendChild(p);
+            }
+        }
+
+        function criarCoracoesFlutuantes() {
+            const container = document.getElementById('coracoesFlutuantes');
+            const emojis = ['💕', '💖', '💗', '💝', '✨', '💫', '🌸', '🩷'];
+            for (let i = 0; i < 10; i++) {
+                const c = document.createElement('span');
+                c.classList.add('coracao-flutuante');
+                c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                c.style.cssText = `left:${Math.random()*90}%;top:${Math.random()*90}%;font-size:${Math.random()*20+16}px;animation-duration:${Math.random()*4+4}s;animation-delay:${Math.random()*5}s;opacity:${Math.random()*0.4+0.3};`;
+                container.appendChild(c);
+            }
+        }
+
+        function lancarParticulasFogo(quantidade = 25) {
+            const emojisFogo = ['🔥', '✨', '💥', '⚡', '💫', '🌟', '🧨', '💘'];
+            for (let i = 0; i < quantidade; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('span');
+                    p.classList.add('particula-fogo');
+                    p.textContent = emojisFogo[Math.floor(Math.random() * emojisFogo.length)];
+                    p.style.cssText = `left:${Math.random()*90}%;bottom:${Math.random()*30}%;--dx:${(Math.random()-0.5)*160}px;--rot:${(Math.random()-0.5)*180}deg;animation-duration:${Math.random()*2+2}s;font-size:${Math.random()*20+18}px;`;
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 3000);
+                }, i * 60);
+            }
+        }
+
+        function chuvaDeCoracoes(duracao = 3500) {
+            const emojis = ['💖', '💕', '💗', '💝', '💘', '❤️', '🩷', '💞'];
+            const intervalo = setInterval(() => {
+                const c = document.createElement('span');
+                c.classList.add('chuva-coracao');
+                c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                c.style.cssText = `left:${Math.random()*95}%;animation-duration:${Math.random()*2+2.5}s;font-size:${Math.random()*24+20}px;`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3500);
+            }, 150);
+            setTimeout(() => clearInterval(intervalo), duracao);
+        }
+
+        function atualizarFundoDinamico(porcentagem) {
+            document.body.classList.remove('fundo-frio', 'fundo-medio', 'fundo-quente', 'fundo-extremo', 'vibrando');
+            if (porcentagem >= 95) {
+                document.body.classList.add('fundo-extremo', 'vibrando');
+                setTimeout(() => document.body.classList.remove('vibrando'), 4000);
+            } else if (porcentagem >= 70) {
+                document.body.classList.add('fundo-quente');
+            } else if (porcentagem >= 40) {
+                document.body.classList.add('fundo-medio');
+            } else {
+                document.body.classList.add('fundo-frio');
+            }
+        }
+
+        function mostrarToast(mensagem, duracao = 2500) {
+            const toast = elementos.toast;
+            toast.textContent = mensagem;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), duracao);
+        }
+
+        function shakeElemento(elemento) {
+            elemento.classList.add('shake');
+            setTimeout(() => elemento.classList.remove('shake'), 700);
+        }
+
+        function detectarCiumes(nome1, nome2) {
+            const chave1 = nome1.toLowerCase();
+            const chave2 = nome2.toLowerCase();
+            if (nomesTestados[chave1] && nomesTestados[chave1] !== chave2) return true;
+            if (nomesTestados[chave2] && nomesTestados[chave2] !== chave1) return true;
+            nomesTestados[chave1] = chave2;
+            nomesTestados[chave2] = chave1;
+            localStorage.setItem('nomesTestados', JSON.stringify(nomesTestados));
+            return false;
+        }
+
+        function adicionarNomesAoHistoricoGeral(nome1, nome2) {
+            const nomes = [nome1.trim(), nome2.trim()];
+            nomes.forEach(nome => {
+                const nomeLower = nome.toLowerCase();
+                if (nome.length >= 2 && !todosNomesUsados.includes(nomeLower)) {
+                    todosNomesUsados.push(nomeLower);
+                }
+            });
+            localStorage.setItem('todosNomesUsados', JSON.stringify(todosNomesUsados));
+        }
+
+        function obterTotalCalculos() {
+            return todosNomesUsados.length >= 2 ? Math.floor(todosNomesUsados.length / 2) + historico.length : historico.length;
+        }
+
+        function mensagemCiumes() {
+            const frases = ['😈 Eita... testando escondido?', '👀 Temos alguém indeciso por aqui...', '🔥 Isso vai dar confusão!', '😏 Testando vários nomes, né?', '🫣 Alguém está curioso(a) demais!', '🤔 Será que o outro vai descobrir?', ];
+            return frases[Math.floor(Math.random() * frases.length)];
+        }
+
+        function obterMensagem(porcentagem) {
+            const faixas = [
+                { max: 10, frases: ['😅 Melhor virar amizade...', '🤝 Isso é amizade pura!', '💔 Zero química'],
+                emoji: '🤝' },
+                { max: 20, frases: ['😂 Nem o destino ajudou!', '🥶 Frio como gelo', '🙅‍♂️ Melhor nem tentar'],
+                    emoji: '💔' },
+                { max: 30, frases: ['🤔 Pode render uma conversa...', '💬 Quem sabe um café?', '📱 Vale um WhatsApp'],
+                    emoji: '💬' },
+                { max: 40, frases: ['😏 Tem química... talvez!', '🧪 Só testando pra saber', '👀 Isso pode surpreender'],
+                    emoji: '🧪' },
+                { max: 50, frases: ['👀 Tá esquentando...', '🔥 Algo começa a surgir',
+                    '💭 Nem tenta esquecer essa pessoa'], emoji: '🔥' },
+                { max: 60, frases: ['😍 Algo pode acontecer!', '💘 Vai render assunto até madrugada',
+                        '🌙 Conversas infinitas pela frente'], emoji: '💘' },
+                { max: 70, frases: ['🔥 Casal perigoso!', '⚡ Perigo de se apaixonar forte',
+                        '💥 Isso aqui tá sério demais'], emoji: '⚡' },
+                { max: 80, frases: ['😘 Esse encontro promete!', '🌹 Melhor marcar encontro hoje',
+                        '💑 Isso vai dar namoro...'], emoji: '🌹' },
+                { max: 90, frases: ['💋 Química absurda!', '💞 Feitos um para o outro', '🫶 Conexão de outro nível'],
+                    emoji: '💥' },
+                { max: 99, frases: ['💘 Alma gêmea detectada!', '💍 Casamento previsto', '👰‍♂️ O destino já decidiu'],
+                    emoji: '💍' },
+            ];
+            for (const faixa of faixas) {
+                if (porcentagem <= faixa.max) {
+                    const frase = faixa.frases[Math.floor(Math.random() * faixa.frases.length)];
+                    return { texto: frase, emoji: faixa.emoji };
+                }
+            }
+            return { texto: '🔥❤️ Esse casal não pode se encontrar... Pega fogo!', emoji: '🧨' };
+        }
+
+        function animarCirculo(porcentagemFinal, callback) {
+            let atual = 0;
+            const duracaoTotal = 2200;
+            const passos = 60;
+            const intervalo = duracaoTotal / passos;
+            const incremento = porcentagemFinal / passos;
+            const timer = setInterval(() => {
+                atual += incremento;
+                if (atual >= porcentagemFinal) {
+                    atual = porcentagemFinal;
+                    clearInterval(timer);
+                    atualizarVisualCirculo(atual);
+                    if (callback) callback();
+                    return;
+                }
+                atualizarVisualCirculo(Math.floor(atual));
+            }, intervalo);
+        }
+
+        function atualizarVisualCirculo(valor) {
+            const graus = valor * 3.6;
+            const cores = gerarCoresGradiente(valor);
+            elementos.circle.style.background = `conic-gradient(${cores.cor1} 0deg,${cores.cor2} ${graus*0.5}deg,${cores.cor3} ${graus}deg,rgba(255,255,255,0.08) ${graus}deg)`;
+            elementos.percent.textContent = Math.floor(valor);
+            if (valor > 60) {
+                elementos.glowEffect.classList.add('ativo');
+                if (valor >= 95) elementos.glowEffect.classList.add('extremo');
+                else elementos.glowEffect.classList.remove('extremo');
+                elementos.glowEffect.style.background = `radial-gradient(circle, rgba(255,107,157,${0.3+(valor-60)*0.015}) 0%, transparent 70%)`;
+            } else {
+                elementos.glowEffect.classList.remove('ativo', 'extremo');
+            }
+        }
+
+        function gerarCoresGradiente(valor) {
+            if (valor <= 30) return { cor1: '#ff6b9d', cor2: '#ff8db5', cor3: '#c44dff' };
+            if (valor <= 60) return { cor1: '#ff6b9d', cor2: '#c44dff', cor3: '#4d7cff' };
+            if (valor <= 85) return { cor1: '#ff4080', cor2: '#ff6b9d', cor3: '#ffd700' };
+            return { cor1: '#ff2060', cor2: '#ff4080', cor3: '#ffd700' };
+        }
+
+        function efeitoExplosao(intensidade = 'normal') {
+            const emojis = ['💖', '💕', '✨', '🔥', '💘', '💝', '🌟', '💫'];
+            const quantidade = intensidade === 'extrema' ? 20 : 12;
+            const duracao = intensidade === 'extrema' ? 1200 : 1000;
+            for (let i = 0; i < quantidade; i++) {
+                const particula = document.createElement('span');
+                particula.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particula.style.cssText = `position:fixed;font-size:${Math.random()*24+16}px;left:50%;top:50%;pointer-events:none;z-index:50;transition:all ${duracao}ms cubic-bezier(0.25,0.46,0.45,0.94);opacity:1;transform:translate(-50%,-50%);`;
+                document.body.appendChild(particula);
+                requestAnimationFrame(() => {
+                    const angulo = Math.random() * Math.PI * 2;
+                    const distancia = Math.random() * 200 + 80;
+                    const x = Math.cos(angulo) * distancia;
+                    const y = Math.sin(angulo) * distancia - 50;
+                    particula.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                    particula.style.opacity = '0';
+                    particula.style.fontSize = `${Math.random()*36+24}px`;
+                });
+                setTimeout(() => particula.remove(), duracao);
+            }
+        }
+
+        function obterMelhorCasalHoje() {
+            const salvo = localStorage.getItem('melhorCasalHoje');
+            return salvo ? JSON.parse(salvo) : null;
+        }
+
+        function salvarMelhorCasalHoje(casal) { localStorage.setItem('melhorCasalHoje', JSON.stringify(casal)); }
+
+        function atualizarMelhorCasalHoje(nome1, nome2, porcentagem) {
+            const atual = obterMelhorCasalHoje();
+            if (!atual || porcentagem > atual.porcentagem || (porcentagem === 100 && atual.porcentagem === 100)) {
+                const novo = { casal: `${nome1} ❤️ ${nome2}`, porcentagem };
+                salvarMelhorCasalHoje(novo);
+                return novo;
+            }
+            return atual;
+        }
+
+        function exibirMelhorCasalHoje() {
+            const melhor = obterMelhorCasalHoje();
+            if (!melhor) { elementos.melhorCasal.textContent = 'Nenhum ainda';
+                elementos.melhorCasal.style.color = '#ffd700'; return; }
+            const emoji = melhor.porcentagem > 70 ? '👑' : '🌟';
+            elementos.melhorCasal.textContent = `${emoji} ${melhor.casal} (${melhor.porcentagem}%)`;
+            elementos.melhorCasal.style.color = melhor.porcentagem > 70 ? '#ffd700' : '#fff';
+        }
+
+        function normalizarCasal(nome1, nome2) {
+            const nomes = [nome1.toLowerCase().trim(), nome2.toLowerCase().trim()];
+            nomes.sort();
+            return nomes.join(' ❤️ ');
+        }
+
+        function casalJaExisteNoHistorico(nome1, nome2) {
+            const chave = normalizarCasal(nome1, nome2);
+            return historico.findIndex(item => normalizarCasal(item.casal.split(' ❤️ ')[0], item.casal.split(' ❤️ ')[
+                1]) === chave);
+        }
+
+        function abrirModalHistorico() {
+            atualizarListaModal();
+            elementos.modalHistorico.classList.add('ativo');
+        }
+
+        function atualizarListaModal() {
+            elementos.modalListaHistorico.innerHTML = '';
+            if (historico.length === 0) {
+                const li = document.createElement('li');
+                li.textContent = 'Nenhum casal calculado ainda...';
+                li.style.borderLeftColor = 'rgba(255,255,255,0.3)';
+                elementos.modalListaHistorico.appendChild(li);
+                return;
+            }
+            historico.forEach((item) => {
+                const li = document.createElement('li');
+                const emoji = item.porcentagem > 70 ? '🔥' : item.porcentagem > 40 ? '💖' : '💔';
+                li.textContent = `${emoji} ${item.casal} = ${item.porcentagem}%`;
+                elementos.modalListaHistorico.appendChild(li);
+            });
+        }
+
+        function fecharModal(id) {
+            document.getElementById(id).classList.remove('ativo');
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('ativo');
+                }
+            });
+        });
+
+        function limparHistoricoPeloModal() {
+            if (historico.length === 0) { mostrarToast('📭 Histórico já está vazio'); return; }
+            historico = [];
+            localStorage.removeItem('historicoAmor');
+            ultimoResultado = null;
+            elementos.btnGaia.classList.remove('visivel');
+            elementos.alertaFofocaContainer.innerHTML = '';
+            atualizarListaModal();
+            resetarVisual();
+            fecharModal('modalHistorico');
+            mostrarToast('🗑️ Histórico limpo com sucesso!');
+        }
+
+        function extrairNomesDoHistoricoGeral() {
+            const nomesSet = new Set();
+            todosNomesUsados.forEach(nome => {
+                if (nome && nome.length >= 2) nomesSet.add(nome);
+            });
+            historico.forEach(item => {
+                const partes = item.casal.split(' ❤️ ');
+                if (partes[0] && partes[0].trim().length >= 2) nomesSet.add(partes[0].trim().toLowerCase());
+                if (partes[1] && partes[1].trim().length >= 2) nomesSet.add(partes[1].trim().toLowerCase());
+            });
+            return Array.from(nomesSet);
+        }
+
+        function capitalizarNome(nome) {
+            if (!nome || nome.length < 1) return nome;
+            return nome.charAt(0).toUpperCase() + nome.slice(1);
+        }
+
+        function gerarFofoca() {
+            const totalCalculos = obterTotalCalculos();
+            if (totalCalculos < 12) return null;
+
+            const nomesMasc = [];
+            const nomesFem = [];
+
+            historico.forEach(item => {
+                const partes = item.casal.split(' ❤️ ');
+                if (partes[0] && partes[0].trim().length >= 2) {
+                    const nome = partes[0].trim().toLowerCase();
+                    if (!nomesMasc.includes(nome)) nomesMasc.push(nome);
+                }
+                if (partes[1] && partes[1].trim().length >= 2) {
+                    const nome = partes[1].trim().toLowerCase();
+                    if (!nomesFem.includes(nome)) nomesFem.push(nome);
+                }
+            });
+
+            if (nomesMasc.length < 1 || nomesFem.length < 1) return null;
+
+            let nome1 = nomesMasc[Math.floor(Math.random() * nomesMasc.length)];
+            let nome2 = nomesFem[Math.floor(Math.random() * nomesFem.length)];
+            let tentativas = 0;
+            while (nome1 === nome2 && nomesMasc.length > 1 && nomesFem.length > 1 && tentativas < 20) {
+                nome2 = nomesFem[Math.floor(Math.random() * nomesFem.length)];
+                tentativas++;
+            }
+
+            const n1 = capitalizarNome(nome1);
+            const n2 = capitalizarNome(nome2);
+
+            const frases = [
+                `👀 ${n1} e ${n2} tão combinando direitinho... mas ninguém sabe o que rola de verdade.`,
+                `🔥 Dizem que ${n1} já deu uns pegas na(no) ${n2} e ninguém descobriu ainda.`,
+                `😈 ${n1} pode ter furado o olho de alguém envolvendo ${n2}...`,
+                `🤫 ${n1} e ${n2} têm um esquema secreto que nem os mais próximos sabem.`,
+                `💋 ${n1} e ${n2} trocaram nudes direto que não eram pra ser vistas...`,
+                `🐍 Corre boato que ${n1} já tentou algo com ${n2} fora da realidade.`,
+                `👀 ${n2} pode estar dividindo a mesma pessoa com ${n1}...`,
+                `🔥 ${n1} e ${n2} foram vistos em clima quente demais pra ser só amizade.`,
+                `😏 ${n1} pode ter passado dos limites... e ${n2} não nega.`,
+                `🫣 Alguém viu ${n1} e ${n2} juntos em um lugar bem suspeito...`,
+                `💔 ${n1} e ${n2} podem estar enganando mais gente do que parece.`,
+                `👀 ${n2} perdeu a virgedade esses dias com ${n1}...`,
+                `🔥 A química de ${n1} e ${n2} é tão forte que já levantou suspeitas.`,
+                `😈 ${n1} tentou esconder, mas ${n2} entregou o jogo sem querer.`,
+                `🤨 ${n2} pode estar com segundas intenções que ${n1} nem desconfia.`,
+                `🐍 Tem gente dizendo que ${n1} e ${n2} já se encontraram escondido mais de uma vez.`,
+                `💋 ${n1} pode ter feito proposta ousada pra ${n2} e ninguém sabe.`,
+                `👀 ${n2} e ${n1} andam trocando olhares que dizem mais que palavras.`,
+                `🔥 ${n1} pode estar prestes a aprontar algo sério com ${n2}.`,
+                `😏 Dizem que ${n2} já recebeu cantada de ${n1} e fingiu que não...`,
+                `🫣 ${n1} e ${n2} podem ter um combinado que ninguém desconfia.`,
+                `💔 Parece que ${n1} já deu em cima de ${n2} e ninguém percebeu.`,
+                `👀 ${n2} pode estar escondendo algo envolvendo ${n1}...`,
+                `🔥 ${n1} e ${n2} têm uma energia tão intensa que assusta.`,
+            ];
+
+            let fofoca;
+            do {
+                fofoca = frases[Math.floor(Math.random() * frases.length)];
+            } while (fofoca === ultimaFofoca && frases.length > 1);
+
+            localStorage.setItem('ultimaFofoca', fofoca);
+            ultimaFofoca = fofoca;
+            return fofoca;
+        }
+
+        function exibirAlertaFofoca() {
+            const fofoca = gerarFofoca();
+            if (!fofoca) return;
+            elementos.alertaFofocaContainer.innerHTML = '';
+            const btn = document.createElement('button');
+            btn.className = 'alerta-fofoca';
+            btn.textContent = '👀 Abrir fofoca';
+            btn.addEventListener('click', () => {
+                elementos.modalFofocaFrase.textContent = fofoca;
+                elementos.modalFofoca.classList.add('ativo');
+                elementos.alertaFofocaContainer.innerHTML = '';
+            });
+            elementos.alertaFofocaContainer.appendChild(btn);
+        }
+
+        function abrirModalGaia() {
+            if (!ultimoResultado) return;
+            const n1 = ultimoResultado.nome1;
+            const n2 = ultimoResultado.nome2;
+            const frases = [
+                `😈 ${n1} meteria gaia primeiro`,
+                `🐂 ${n2} pisaria na bola primeiro`,
+                `🤨 Os dois são perigosos`,
+                `😇 Milagre raro: ninguém trairia`,
+                `🔥 ${n1} não resistiria a uma tentação`,
+                `👀 ${n2} tem fama de coração dividido`,
+                `😏 ${n1} vive no xvideos! então já sabe né!`,
+                `🫣 ${n2} todo dia bate uma bronha, então...`,
+                `💔 ${n1} e ${n2} se merecem na fidelidade`,
+                `🤫 Entre ${n1} e ${n2}, só o tempo dirá`,
+            ];
+            elementos.modalGaiaFrase.textContent = frases[Math.floor(Math.random() * frases.length)];
+            elementos.modalGaia.classList.add('ativo');
+        }
+
+        function calcularAmor() {
+            if (animacaoAtiva) return;
+            const nome1 = elementos.nome1.value.trim();
+            const nome2 = elementos.nome2.value.trim();
+            if (!nome1 || !nome2) { mostrarToast('⚠️ Digite os dois nomes!');
+                shakeElemento(elementos.cardPrincipal); return; }
+            if (nome1.length < 2 || nome2.length < 2) { mostrarToast('📝 Nomes muito curtos, use pelo menos 2 letras'); return; }
+
+            const seed = gerarSeed(nome1, nome2);
+            const porcentagemFinal = (seed % 100) + 1;
+
+            animacaoAtiva = true;
+            elementos.btnCalcular.disabled = true;
+            elementos.btnCalcular.textContent = '💫 Calculando...';
+            elementos.mensagem.textContent = '';
+            elementos.mensagem.classList.remove('show', 'ciumes');
+            elementos.alertaFofocaContainer.innerHTML = '';
+
+            if (navigator.vibrate) navigator.vibrate([30, 50, 30, 50, 30]);
+
+            const temCiumes = detectarCiumes(nome1, nome2);
+            adicionarNomesAoHistoricoGeral(nome1, nome2);
+
+            animarCirculo(porcentagemFinal, () => {
+                const mensagemObj = obterMensagem(porcentagemFinal);
+                let msgExtra = '';
+                if (temCiumes) {
+                    msgExtra = ' ' + mensagemCiumes();
+                    elementos.mensagem.classList.add('ciumes');
+                }
+                elementos.mensagem.textContent = `${mensagemObj.emoji} ${mensagemObj.texto}${msgExtra}`;
+                elementos.mensagem.classList.add('show');
+
+                atualizarFundoDinamico(porcentagemFinal);
+
+                if (porcentagemFinal >= 95) {
+                    efeitoExplosao('extrema');
+                    lancarParticulasFogo(30);
+                    chuvaDeCoracoes(4000);
+                    if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 150]);
+                } else if (porcentagemFinal >= 85) {
+                    chuvaDeCoracoes(3000);
+                    efeitoExplosao('normal');
+                    if (navigator.vibrate) navigator.vibrate([50, 30, 50, 30, 100]);
+                } else if (porcentagemFinal > 70) {
+                    efeitoExplosao('normal');
+                }
+
+                atualizarMelhorCasalHoje(nome1, nome2, porcentagemFinal);
+                exibirMelhorCasalHoje();
+                salvarResultado(nome1, nome2, porcentagemFinal);
+
+                ultimoResultado = { nome1, nome2, porcentagem: porcentagemFinal, mensagem: mensagemObj, temCiumes };
+
+                if (porcentagemFinal >= 70) {
+                    elementos.btnGaia.classList.add('visivel');
+                } else {
+                    elementos.btnGaia.classList.remove('visivel');
+                }
+
+                const totalCalculos = obterTotalCalculos();
+                if (totalCalculos >= 12 && Math.random() < 0.3) {
+                    setTimeout(() => exibirAlertaFofoca(), 800);
+                }
+
+                elementos.btnCalcular.disabled = false;
+                elementos.btnCalcular.textContent = '💖 Calcular Amor 💖';
+                animacaoAtiva = false;
+            });
+        }
+
+        function gerarSeed(nome1, nome2) {
+            const nomes = (nome1 + nome2).toLowerCase().replace(/\s/g, '');
+            let hash = 0;
+            for (let i = 0; i < nomes.length; i++) { const char = nomes.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0; }
+            return Math.abs(hash);
+        }
+
+        function salvarResultado(nome1, nome2, porcentagem) {
+            const indiceExistente = casalJaExisteNoHistorico(nome1, nome2);
+            if (indiceExistente !== -1) {
+                historico.splice(indiceExistente, 1);
+            }
+            historico.unshift({ casal: `${nome1} ❤️ ${nome2}`, porcentagem, timestamp: Date.now() });
+            historico = historico.slice(0, 10);
+            localStorage.setItem('historicoAmor', JSON.stringify(historico));
+            atualizarListaModal();
+        }
+
+        function recalcular() {
+            if (animacaoAtiva) { mostrarToast('⏳ Aguarde o cálculo atual terminar'); return; }
+            if (!ultimoResultado) {
+                if (historico.length > 0) {
+                    const nomes = historico[0].casal.split(' ❤️ ');
+                    elementos.nome1.value = nomes[0] || '';
+                    elementos.nome2.value = nomes[1] || '';
+                    mostrarToast('🔄 Último casal carregado!');
+                    setTimeout(() => calcularAmor(), 400);
+                    return;
+                }
+                mostrarToast('📝 Calcule pelo menos um casal primeiro');
+                return;
+            }
+            elementos.nome1.value = ultimoResultado.nome1;
+            elementos.nome2.value = ultimoResultado.nome2;
+            mostrarToast('🔄 Recalculando...');
+            setTimeout(() => calcularAmor(), 300);
+        }
+
+        function compartilhar() {
+            let texto;
+            if (ultimoResultado) {
+                const m = ultimoResultado.mensagem || obterMensagem(ultimoResultado.porcentagem);
+                texto = `💘 Olha o resultado da Calculadora do Amor!\n\n${ultimoResultado.nome1} ❤️ ${ultimoResultado.nome2} = ${ultimoResultado.porcentagem}%\n${m.emoji} ${m.texto}\n\nTeste você também 😏\n✨ Calculadora do Amor ✨`;
+            } else if (historico.length > 0) {
+                const melhor = historico[0];
+                texto = `💘 Olha o resultado da Calculadora do Amor!\n\nMelhor casal: ${melhor.casal} = ${melhor.porcentagem}%\n\nTeste você também 😏\n✨ Calculadora do Amor ✨`;
+            } else {
+                texto = '💘 Calculadora do Amor 💘\n\n✨ Descubra a química do seu casal! Teste você também 😏';
+            }
+            if (navigator.share) {
+                navigator.share({ title: 'Calculadora do Amor 💘', text: texto }).catch(() => copiarTexto(texto));
+            } else { copiarTexto(texto); }
+        }
+
+        function copiarTexto(texto) {
+            navigator.clipboard.writeText(texto).then(() => mostrarToast('📋 Resultado copiado!')).catch(() => mostrarToast('📋 Compartilhe manualmente'));
+        }
+
+        function salvarPrint() {
+            if (!ultimoResultado && historico.length === 0) { mostrarToast('📝 Calcule pelo menos um casal primeiro'); return; }
+            const r = ultimoResultado || { nome1: historico[0].casal.split(' ❤️ ')[0], nome2: historico[0].casal.split(' ❤️ ')[1], porcentagem: historico[0].porcentagem, mensagem: obterMensagem(historico[0].porcentagem) };
+            const m = r.mensagem || obterMensagem(r.porcentagem);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 560;
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#1a0533');
+            grad.addColorStop(0.3, '#2d1b4e');
+            grad.addColorStop(0.6, '#4a1942');
+            grad.addColorStop(1, '#1a3a6b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.beginPath();
+            ctx.roundRect(20, 20, canvas.width - 40, canvas.height - 40, 24);
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 28px "Segoe UI", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('💘 Calculadora do Amor', canvas.width / 2, 70);
+            ctx.font = 'bold 22px "Segoe UI", system-ui, sans-serif';
+            ctx.fillText(`${r.nome1} ❤️ ${r.nome2}`, canvas.width / 2, 170);
+            ctx.font = 'bold 80px "Segoe UI", system-ui, sans-serif';
+            const gradPct = ctx.createLinearGradient(0, 200, 0, 300);
+            gradPct.addColorStop(0, '#ff6b9d');
+            gradPct.addColorStop(1, '#ffd700');
+            ctx.fillStyle = gradPct;
+            ctx.fillText(`${r.porcentagem}%`, canvas.width / 2, 290);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 20px "Segoe UI", system-ui, sans-serif';
+            ctx.fillText(`${m.emoji} ${m.texto}`, canvas.width / 2, 380);
+            ctx.font = '13px "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.6)';
+            const agora = new Date();
+            ctx.fillText(`${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`, canvas.width / 2, 440);
+            ctx.fillText('Baixe você também a Calculadora do Amor ❤️', canvas.width / 2, 490);
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const nomeArquivo = `Print_Calculadora_do_Amor_${r.nome1}_e_${r.nome2}.png`;
+                if (navigator.share && navigator.canShare) {
+                    const arquivo = new File([blob], nomeArquivo, { type: 'image/png' });
+                    const dados = { title: 'Calculadora do Amor 💘', files: [arquivo] };
+                    if (navigator.canShare(dados)) {
+                        navigator.share(dados).then(() => {
+                            mostrarToast('📸 Print salvo! Agora manda pro crush 😏');
+                        }).catch(() => {
+                            baixarArquivo(url, nomeArquivo);
+                            mostrarToast('📸 Print salvo! Agora manda pro crush 😏');
+                        });
+                    } else {
+                        baixarArquivo(url, nomeArquivo);
+                        mostrarToast('📸 Print salvo! Agora manda pro crush 😏');
+                    }
+                } else {
+                    baixarArquivo(url, nomeArquivo);
+                    mostrarToast('📸 Print salvo! Agora manda pro crush 😏');
+                }
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+            }, 'image/png').catch(() => {
+                mostrarToast('⚠️ Não foi possível gerar print');
+            });
+        }
+
+        function baixarArquivo(url, nome) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nome;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function resetarVisual() {
+            elementos.circle.style.background = `conic-gradient(#ff6b9d 0deg,#c44dff 0deg,rgba(255,255,255,0.08) 0deg)`;
+            elementos.percent.textContent = '0';
+            elementos.mensagem.textContent = '';
+            elementos.mensagem.classList.remove('show', 'ciumes');
+            elementos.glowEffect.classList.remove('ativo', 'extremo');
+            document.body.classList.remove('fundo-frio', 'fundo-medio', 'fundo-quente', 'fundo-extremo', 'vibrando');
+            document.body.classList.add('fundo-medio');
+            elementos.btnGaia.classList.remove('visivel');
+            elementos.alertaFofocaContainer.innerHTML = '';
+        }
+
+        function inicializar() {
+            criarParticulas();
+            criarCoracoesFlutuantes();
+            configurarTooltipsTouch();
+            exibirMelhorCasalHoje();
+            atualizarListaModal();
+            resetarVisual();
+            document.body.classList.add('fundo-medio');
+            if (ultimoResultado && ultimoResultado.porcentagem >= 70) {
+                elementos.btnGaia.classList.add('visivel');
+            }
+            elementos.btnHamburger.addEventListener('click', () => {
+                elementos.modalHamburger.classList.add('ativo');
+            });
+        }
+
+        elementos.nome2.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !animacaoAtiva) { e.preventDefault(); calcularAmor(); } });
+        elementos.nome1.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !animacaoAtiva) { e.preventDefault(); elementos.nome2.focus(); } });
+        document.addEventListener('touchstart', (e) => { if (e.touches.length > 1) { e.preventDefault(); } }, { passive: false });
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => { const now = Date.now(); if (now - lastTouchEnd <= 300) { e.preventDefault(); } lastTouchEnd = now; }, false);
+
+        inicializar();
+    </script>
+</body>
+</html>
